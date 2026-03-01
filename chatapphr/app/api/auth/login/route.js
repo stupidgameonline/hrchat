@@ -28,6 +28,17 @@ export function OPTIONS(request) {
   return optionsResponse(request);
 }
 
+function normalizeCredential(value) {
+  const str = String(value ?? '').trim();
+  const unquoted =
+    (str.startsWith('"') && str.endsWith('"')) ||
+    (str.startsWith("'") && str.endsWith("'"))
+      ? str.slice(1, -1)
+      : str;
+
+  return unquoted.trim();
+}
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -38,13 +49,19 @@ export async function POST(request) {
       return badRequestResponse(request, 'Invalid credentials format.');
     }
 
-    const adminId = process.env.ADMIN_ID || ADMIN_FALLBACK_ID;
-    const adminPassword = process.env.ADMIN_PASSWORD || ADMIN_FALLBACK_PASSWORD;
-    const chanakyaBotId = process.env.CHANAKYA_BOT_ID || CHANAKYA_BOT_FALLBACK_ID;
-    const chanakyaBotPassword =
-      process.env.CHANAKYA_BOT_PASSWORD || CHANAKYA_BOT_FALLBACK_PASSWORD;
+    const adminId = normalizeCredential(process.env.ADMIN_ID || ADMIN_FALLBACK_ID);
+    const adminPassword = normalizeCredential(
+      process.env.ADMIN_PASSWORD || ADMIN_FALLBACK_PASSWORD
+    );
+    const chanakyaBotId = normalizeCredential(
+      process.env.CHANAKYA_BOT_ID || CHANAKYA_BOT_FALLBACK_ID
+    );
+    const chanakyaBotPassword = normalizeCredential(
+      process.env.CHANAKYA_BOT_PASSWORD || CHANAKYA_BOT_FALLBACK_PASSWORD
+    );
+    const loginPassword = password.trim();
 
-    if (userId === adminId && password === adminPassword) {
+    if (userId === adminId && loginPassword === adminPassword) {
       const token = await signSessionToken({
         role: 'admin',
         userId: adminId
@@ -59,7 +76,7 @@ export async function POST(request) {
       return response;
     }
 
-    if (userId === chanakyaBotId && password === chanakyaBotPassword) {
+    if (userId === chanakyaBotId && loginPassword === chanakyaBotPassword) {
       const token = await signSessionToken({
         role: 'chanakya',
         userId: chanakyaBotId,
