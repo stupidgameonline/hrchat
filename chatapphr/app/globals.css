@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1a1a2e;
+  --accent: #0088cc;
+  --hr-bubble: #f0f4f8;
+  --ai-bubble: #e8f4fd;
+  --panel: #f7f9fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background: radial-gradient(circle at 20% -10%, rgba(0, 136, 204, 0.08), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(26, 26, 46, 0.06), transparent 30%),
+    #ffffff;
+}
+
+input,
+button,
+textarea,
+select {
+  transition: all 0.2s ease;
+}
+
+.chat-container {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.hr-session {
+  -webkit-touch-callout: none;
+}
+
+body.hr-session * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.message-fade-in {
+  animation: fadeInUp 0.25s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
